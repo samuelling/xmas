@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Festive & elegant: evergreen + antique gold on warm paper; script "Christmas", Cormorant headings, Jost for small text.
-   Layout: a schedule spine (Advent → 4 Sunday drops → Christmas morning), each stop a row of three kid lanes. */
+   Layout: a schedule spine (Advent → 4 drops → Christmas morning), each stop a row of three kid lanes. */
 :root{
   --bg:#f8f3ea; --paper2:#f1e8d8; --surface:#fffdf8; --ink:#1f2a24; --muted:#6b6a5e; --line:#e6dcc8;
   --pine:#1d4a38; --pine-deep:#12301f; --gold:#b08a3e; --gold-soft:#d9bf7f; --berry:#a32a2a;
@@ -177,7 +177,7 @@ header{padding-top:78px !important}
     <div class="lights" id="lights" aria-hidden="true"></div>
     <div>
       <h1><span class="script">Christmas</span><span class="rest">Gift Board<span class="star" aria-hidden="true">✦</span>2026</span></h1>
-      <p class="sub">Advent Dec 1–24 · drops on the four Sundays of Advent · Christmas morning</p>
+      <p class="sub">Advent Dec 1–24 · Drop 1 on Dec 2, then Sunday drops · Christmas morning</p>
       <p class="sub" id="editnote" aria-live="polite"></p>
       <p class="sub" id="editopen" hidden><button class="linkbtn" id="editbtn" type="button">Edit this board</button></p>
       <form class="unlock" id="unlock" hidden>
@@ -276,7 +276,7 @@ const items = [
 
 const slots = [
   {id:"advent", title:"Advent calendars", date:"Dec 1–24"},
-  {id:"d1", title:"Drop 1", date:"Sun Nov 29"},
+  {id:"d1", title:"Drop 1", date:"Wed Dec 2"},
   {id:"d2", title:"Drop 2", date:"Sun Dec 6"},
   {id:"d3", title:"Drop 3: music", date:"Sun Dec 13"},
   {id:"d4", title:"Drop 4", date:"Sun Dec 20"},
