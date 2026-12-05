@@ -137,6 +137,15 @@ header #editnote{color:#f0dfae}
 .chip.ok{color:var(--ok)} .chip.warn{color:var(--warn)} .chip.todo{color:var(--todo)}
 .item a{font-size:.82rem;color:var(--pine);font-weight:500;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--gold) 70%,transparent)}
 .extra{font-size:.8rem;color:var(--muted)}
+.tag{font:600 .72rem var(--body);letter-spacing:.05em;color:#6b4f12;background:color-mix(in srgb,var(--gold) 22%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:4px 999px 999px 4px;padding:2px 10px 2px 8px;white-space:nowrap;font-feature-settings:"lnum" 1,"tnum" 1}
+.tag::before{content:"● ";font-size:.55rem;vertical-align:1px;color:var(--gold)}
+.item.hit{animation:hit 2.4s ease-out}
+@keyframes hit{0%,30%{box-shadow:0 0 0 3px var(--gold),0 12px 24px -10px rgba(60,40,10,.35)}100%{box-shadow:var(--shadow)}}
+.tagfind{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:.85rem;color:#f5ecd6;flex-wrap:wrap}
+.tagfind input{width:5.5em;font:500 .9rem var(--body);padding:5px 10px;border-radius:999px;border:1px solid rgba(217,191,127,.55);background:rgba(255,255,255,.08);color:#f5ecd6}
+.tagfind button{font:500 .85rem var(--body);border:1px solid rgba(217,191,127,.55);background:rgba(255,255,255,.06);color:#f5ecd6;padding:5px 14px;border-radius:999px;cursor:pointer}
+.tagfind button:hover{background:rgba(217,191,127,.18)}
+#tagmsg{min-height:1.2em}
 .empty{font:italic 500 1rem var(--display);color:var(--muted);padding:6px 2px}
 .empty::before{content:"❄ ";color:var(--gold-soft)}
 
@@ -192,6 +201,12 @@ header{padding-top:78px !important}
       <button id="f-maya" data-k="maya" aria-pressed="false">Maya</button>
       <button id="f-everett" data-k="everett" aria-pressed="false">Everett</button>
     </div>
+    <form class="tagfind" id="tagfind" role="search">
+      <label for="tagno">Find tag No.</label>
+      <input id="tagno" type="number" min="1" inputmode="numeric" required>
+      <button type="submit">Find</button>
+      <span id="tagmsg" aria-live="polite"></span>
+    </form>
   </header>
 
   <section class="summary" id="summary"></section>
@@ -333,10 +348,10 @@ function card(it, mode){
   const btn = !canEdit ? "" : mode==="removed"
     ? `<button class="restore" data-id="${esc(it.id)}" aria-label="Restore ${esc(it.name)}">Restore</button>`
     : `<button class="rm" data-id="${esc(it.id)}" aria-label="Remove ${esc(it.name)}">Remove</button>`;
-  return `<article class="item ${it.kid}">${btn}${pic}<div>
+  return `<article class="item ${it.kid}" id="g-${esc(it.id)}">${btn}${pic}<div>
     <h4>${esc(it.name)}</h4>
     ${it.note?`<p class="note">${esc(it.note)}</p>`:""}
-    <div class="meta"><span class="chip ${it.st}">${esc(it.stTxt)}</span>${it.extra?`<span class="extra">${esc(it.extra)}</span>`:""}${link}</div>
+    <div class="meta">${it.tag!=null?`<span class="tag" title="Wrapped; tag number">No. ${it.tag}</span>`:""}<span class="chip ${it.st}">${esc(it.stTxt)}</span>${it.extra?`<span class="extra">${esc(it.extra)}</span>`:""}${link}</div>
   </div></article>`;
 }
 function render(){
@@ -345,8 +360,9 @@ function render(){
     const tobuy = mine.filter(i=>i.st==="todo").length;
     const t = tally(items.filter(i=>i.kid===k.id));
     const transit = mine.filter(i=>i.st==="warn").length;
+    const wrapped = mine.filter(i=>i.tag!=null).length;
     return `<div class="kidcard ${k.id}"><h3>${k.name} <small>${k.age}</small></h3><p>${k.blurb}</p>
-      <div class="nums"><div><b>${mine.length}</b><span>gifts</span></div><div><b>${transit}</b><span>in transit</span></div><div><b>${tobuy}</b><span>to buy</span></div></div></div>`;
+      <div class="nums"><div><b>${mine.length}</b><span>gifts</span></div><div><b>${transit}</b><span>in transit</span></div><div><b>${tobuy}</b><span>to buy</span></div><div><b>${wrapped}</b><span>wrapped</span></div></div></div>`;
   }).join("");
   document.getElementById("todo").innerHTML = todos.map(([a,b])=>`<li>${a} <span>· ${b}</span></li>`).join("");
   document.getElementById("schedule").innerHTML = slots.map(s=>{
@@ -506,6 +522,17 @@ function drawLights(){
 drawLights();
 let lightsT; addEventListener("resize", ()=>{ clearTimeout(lightsT); lightsT = setTimeout(drawLights, 120); });
 render();
+document.getElementById("tagfind").addEventListener("submit", e=>{
+  e.preventDefault();
+  const n = Number(document.getElementById("tagno").value), msg = document.getElementById("tagmsg");
+  const it = live().find(i=>i.tag===n);
+  if(!it){ msg.textContent = `No. ${n} isn't on a gift yet.`; return; }
+  const who = it.kid==="all" ? "all three kids" : it.kid==="both" ? "Emmy + Maya" : it.kid[0].toUpperCase()+it.kid.slice(1);
+  msg.textContent = `No. ${n}: ${it.name} (${who})`;
+  if(it.kid==="all"||it.kid==="both") setKid("all"); else if(document.body.dataset.kid!=="all" && document.body.dataset.kid!==it.kid) setKid(it.kid);
+  const el = document.getElementById("g-"+it.id);
+  if(el){ el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); el.scrollIntoView({behavior:"smooth", block:"center"}); }
+});
 document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>setKid(b.dataset.k)));
 try{ const saved = localStorage.getItem("giftboard-kid"); if(saved) setKid(saved); }catch(e){}
 </script>
