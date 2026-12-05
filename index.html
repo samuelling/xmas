@@ -146,6 +146,13 @@ header #editnote{color:#f0dfae}
 .tagfind button{font:500 .85rem var(--body);border:1px solid rgba(217,191,127,.55);background:rgba(255,255,255,.06);color:#f5ecd6;padding:5px 14px;border-radius:999px;cursor:pointer}
 .tagfind button:hover{background:rgba(217,191,127,.18)}
 #tagmsg{min-height:1.2em}
+.tagbtn{font:500 .72rem var(--body);color:var(--pine);background:none;border:1px dashed color-mix(in srgb,var(--gold) 80%,transparent);border-radius:999px;padding:2px 10px;cursor:pointer}
+.tagbtn:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.tagedit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:.82rem;color:var(--muted)}
+.tagedit input{width:5em;font:500 .9rem var(--body);padding:3px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.tagedit button{font:500 .75rem var(--body);padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tagedit button[type=submit]{background:var(--pine);border-color:var(--pine);color:#fff}
+.tagbtn:focus-visible,.tagedit button:focus-visible,.tagedit input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .empty{font:italic 500 1rem var(--display);color:var(--muted);padding:6px 2px}
 .empty::before{content:"❄ ";color:var(--gold-soft)}
 
@@ -321,8 +328,11 @@ const todos = [
 items.forEach(i=>{ i.id = (i.kid+"-"+i.slot+"-"+i.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,150); });
 let removed = new Map();
 let canEdit = false;
-let removedCol = null;
+let removedCol = null, tagsCol = null;
+let tags = new Map(), editingTag = null;
+const tagOf = it => tags.has(it.id) ? tags.get(it.id) : (it.tag ?? null);
 const API = "https://xmas-board.samuelling.workers.dev/removed";
+const TAGS_API = "https://xmas-board.samuelling.workers.dev/tags";
 const useWorker = typeof claude === "undefined" || !claude || typeof claude.use !== "function";
 let pass = "";
 const live = () => items.filter(i=>!removed.has(i.id));
@@ -351,7 +361,8 @@ function card(it, mode){
   return `<article class="item ${it.kid}" id="g-${esc(it.id)}">${btn}${pic}<div>
     <h4>${esc(it.name)}</h4>
     ${it.note?`<p class="note">${esc(it.note)}</p>`:""}
-    <div class="meta">${it.tag!=null?`<span class="tag" title="Wrapped; tag number">No. ${it.tag}</span>`:""}<span class="chip ${it.st}">${esc(it.stTxt)}</span>${it.extra?`<span class="extra">${esc(it.extra)}</span>`:""}${link}</div>
+    <div class="meta">${tagOf(it)!=null?`<span class="tag" title="Wrapped; tag number">No. ${tagOf(it)}</span>`:""}<span class="chip ${it.st}">${esc(it.stTxt)}</span>${it.extra?`<span class="extra">${esc(it.extra)}</span>`:""}${link}${canEdit&&mode!=="removed"&&editingTag!==it.id?`<button class="tagbtn" type="button" data-id="${esc(it.id)}">${tagOf(it)!=null?"Change No.":"Add tag No."}</button>`:""}</div>
+    ${canEdit&&mode!=="removed"&&editingTag===it.id?`<form class="tagedit" data-id="${esc(it.id)}"><label>Tag No. <input type="number" min="1" max="999" inputmode="numeric" value="${tagOf(it)??""}" aria-label="Tag number for ${esc(it.name)}"></label><button type="submit">Save</button>${tagOf(it)!=null?`<button type="button" class="tagclear">Clear</button>`:""}<button type="button" class="tagcancel">Cancel</button></form>`:""}
   </div></article>`;
 }
 function render(){
@@ -360,7 +371,7 @@ function render(){
     const tobuy = mine.filter(i=>i.st==="todo").length;
     const t = tally(items.filter(i=>i.kid===k.id));
     const transit = mine.filter(i=>i.st==="warn").length;
-    const wrapped = mine.filter(i=>i.tag!=null).length;
+    const wrapped = mine.filter(i=>tagOf(i)!=null).length;
     return `<div class="kidcard ${k.id}"><h3>${k.name} <small>${k.age}</small></h3><p>${k.blurb}</p>
       <div class="nums"><div><b>${mine.length}</b><span>gifts</span></div><div><b>${transit}</b><span>in transit</span></div><div><b>${tobuy}</b><span>to buy</span></div><div><b>${wrapped}</b><span>wrapped</span></div></div></div>`;
   }).join("");
@@ -433,12 +444,63 @@ document.addEventListener("click", ev=>{
   writeRemoved(b.dataset.id, b.classList.contains("rm"));
 });
 
+async function writeTag(id, n){
+  const name = it => (items.find(i=>i.id===it)||{}).name || "another gift";
+  if(n!=null){
+    const other = live().find(i=>i.id!==id && tagOf(i)===n);
+    if(other){ setNote(`No. ${n} is already on ${other.name}. Pick another number or clear that one first.`); return false; }
+  }
+  if(busy) return false;
+  busy = true;
+  try{
+    if(useWorker){
+      const r = await fetch(TAGS_API, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({pass, id, tag:n})});
+      let data = {}; try{ data = await r.json(); }catch(e){}
+      if(r.status===401){ lockWorker("That passphrase stopped working. Unlock again to keep editing."); return false; }
+      if(r.status===409){ setNote(`No. ${n} is already on ${name(data.holder)}.`); return false; }
+      if(!r.ok) throw new Error(data.error||"failed");
+      tags = new Map(Object.entries(data));
+    }else{
+      if(!tagsCol) return false;
+      const ref = tagsCol.doc(id);
+      if(n==null) await ref.delete(); else await ref.set({n});
+      if(n==null) tags.delete(id); else tags.set(id, n);
+    }
+    editingTag = null; render(); setNote(n==null ? "Tag cleared." : `Tagged No. ${n}.`);
+    return true;
+  }catch(e){
+    if(e && (e.code==="not_granted" || e.code==="revoked")){ canEdit = false; render(); setNote("You can view this board but not change it."); }
+    else setNote("That tag didn't save. Try again in a moment.");
+    return false;
+  }finally{ busy = false; }
+}
+document.addEventListener("click", ev=>{
+  const t = ev.target.closest(".tagbtn");
+  if(t){ editingTag = t.dataset.id; render(); const f = document.querySelector(`.tagedit[data-id="${CSS.escape(t.dataset.id)}"] input`); if(f) f.focus(); return; }
+  const f = ev.target.closest(".tagedit");
+  if(!f) return;
+  if(ev.target.closest(".tagcancel")){ editingTag = null; render(); }
+  else if(ev.target.closest(".tagclear")) writeTag(f.dataset.id, null);
+});
+document.addEventListener("submit", ev=>{
+  const f = ev.target.closest(".tagedit");
+  if(!f) return;
+  ev.preventDefault();
+  const v = f.querySelector("input").value.trim();
+  if(v===""){ writeTag(f.dataset.id, null); return; }
+  const n = Number(v);
+  if(!Number.isInteger(n) || n<1 || n>999){ setNote("Tag numbers run from 1 to 999."); return; }
+  writeTag(f.dataset.id, n);
+});
+
 async function loadWorker(){
   try{
     const r = await fetch(API, {cache:"no-store"});
     if(!r.ok) throw new Error(r.status);
     removed = new Map(Object.entries(await r.json()));
-    render();
+    const rt = await fetch(TAGS_API, {cache:"no-store"});
+    if(rt.ok) tags = new Map(Object.entries(await rt.json()));
+    if(editingTag===null) render();
     if(document.getElementById("editnote").textContent.startsWith("Saved changes")) setNote("");
   }catch(e){ setNote("Saved changes couldn't load, so the list may be out of date."); }
 }
@@ -450,7 +512,7 @@ async function unlock(p){
     try{ localStorage.setItem("giftboard-pass", p); }catch(e){}
     document.getElementById("unlock").hidden = true;
     document.getElementById("editopen").hidden = true;
-    render(); setNote("Editing is on. Remove buttons are on each item.");
+    render(); setNote("Editing is on. Each gift has a Remove button and a tag number button.");
     return true;
   }catch(e){
     pass = "";
@@ -481,6 +543,8 @@ if(useWorker){
   const db = await claude.use("db");
   if(!db){ setNote("Sign in on claude.ai to remove items."); return; }
   removedCol = db.collection("removed");
+  tagsCol = db.collection("tags");
+  tagsCol.onSnapshot(snap=>{ tags = new Map(snap.docs.map(d=>[d.id, d.data().n])); if(editingTag===null) render(); }, ()=>{});
   canEdit = true;
   setNote("Loading saved changes…");
   const timer = setTimeout(()=>setNote("Saved changes can't be reached yet, so the list may be out of date."), 10000);
@@ -525,7 +589,7 @@ render();
 document.getElementById("tagfind").addEventListener("submit", e=>{
   e.preventDefault();
   const n = Number(document.getElementById("tagno").value), msg = document.getElementById("tagmsg");
-  const it = live().find(i=>i.tag===n);
+  const it = live().find(i=>tagOf(i)===n);
   if(!it){ msg.textContent = `No. ${n} isn't on a gift yet.`; return; }
   const who = it.kid==="all" ? "all three kids" : it.kid==="both" ? "Emmy + Maya" : it.kid[0].toUpperCase()+it.kid.slice(1);
   msg.textContent = `No. ${n}: ${it.name} (${who})`;
