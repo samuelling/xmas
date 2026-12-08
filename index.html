@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Festive & elegant: evergreen + antique gold on warm paper; script "Christmas", Cormorant headings, Jost for small text.
-   Layout: a schedule spine (Advent → 4 drops → Christmas morning), each stop a row of three kid lanes. */
+   Layout: a schedule spine (Advent → 5 drops → Christmas morning), each stop a row of three kid lanes. */
 :root{
   --bg:#f8f3ea; --paper2:#f1e8d8; --surface:#fffdf8; --ink:#1f2a24; --muted:#6b6a5e; --line:#e6dcc8;
   --pine:#1d4a38; --pine-deep:#12301f; --gold:#b08a3e; --gold-soft:#d9bf7f; --berry:#a32a2a;
@@ -193,7 +193,7 @@ header{padding-top:78px !important}
     <div class="lights" id="lights" aria-hidden="true"></div>
     <div>
       <h1><span class="script">Christmas</span><span class="rest">Gift Board<span class="star" aria-hidden="true">✦</span>2026</span></h1>
-      <p class="sub">Advent Dec 1–24 · four drops through December · Christmas morning</p>
+      <p class="sub">Advent Dec 1–24 · five drops through December · Christmas morning</p>
       <p class="sub" id="editnote" aria-live="polite"></p>
       <p class="sub" id="editopen" hidden><button class="linkbtn" id="editbtn" type="button">Edit this board</button></p>
       <form class="unlock" id="unlock" hidden>
@@ -271,12 +271,12 @@ const items = [
   {kid:"maya", slot:"d4", name:"Fingerless gloves + 2 felt charms", p:62.5, note:"The other glove color and two charms.", img:"creamgloves", st:"warn", stTxt:"~Dec 11", link:GOO("Olivia Rodrigo official store fingerless gloves felt bag charm"), lt:"Search"},
   {kid:"everett", slot:"d4", name:"Stranger Things coloring book", note:"Detailed line art, so a good one to color with his sisters.", img:"coloring", extra:"+ Stranger Things Kinder Joy egg", st:"ok", stTxt:"Arriving Mon", link:AMZ("Stranger Things The Official Coloring Book"), lt:"Search"},
   {kid:"everett", slot:"d4", name:"Charizard Life-Size Puzzle (151 pc)", note:"His winter-break puzzle, the same week as his sisters' Lauterbrunnen one. Charmander all grown up, to go with his Lego set.", img:"charizard", st:"ok", stTxt:"In hand", link:"https://www.google.com/search?q=Charizard+Life-Size+Puzzle+151+pieces", lt:"Search"},
-  {kid:"emmy", slot:"d4", name:"Zelda ocarina + songbook", p:29.99, note:"Zelda-style 12-hole alto C ocarina with a songbook of Zelda tunes. One of three, so all three kids can play together. Arrives Dec 14–16.", img:"ocarina", st:"todo", stTxt:"In cart", link:AMZ("Deekec Zelda ocarina 12 hole alto C song book"), lt:"Search"},
-  {kid:"emmy", slot:"d4", name:"Otamatone", p:38.33, est:true, note:"One from the 3-pack (black, white, pink with mint): pick who gets which color at wrapping. Arrives Fri Dec 18.", img:"otamatone", st:"todo", stTxt:"In cart", link:AMZ("Otamatone bundle black white unicorn"), lt:"Search"},
-  {kid:"maya", slot:"d4", name:"Zelda ocarina + songbook", p:29.99, note:"Zelda-style 12-hole alto C ocarina with a songbook of Zelda tunes. One of three, so all three kids can play together. Arrives Dec 14–16.", img:"ocarina", st:"todo", stTxt:"In cart", link:AMZ("Deekec Zelda ocarina 12 hole alto C song book"), lt:"Search"},
-  {kid:"maya", slot:"d4", name:"Otamatone", p:38.33, est:true, note:"One from the 3-pack (black, white, pink with mint): pick who gets which color at wrapping. Arrives Fri Dec 18.", img:"otamatone", st:"todo", stTxt:"In cart", link:AMZ("Otamatone bundle black white unicorn"), lt:"Search"},
-  {kid:"everett", slot:"d4", name:"Zelda ocarina + songbook", p:29.99, note:"Zelda-style 12-hole alto C ocarina with a songbook of Zelda tunes. One of three, so all three kids can play together. Arrives Dec 14–16.", img:"ocarina", st:"todo", stTxt:"In cart", link:AMZ("Deekec Zelda ocarina 12 hole alto C song book"), lt:"Search"},
-  {kid:"everett", slot:"d4", name:"Otamatone", p:38.33, est:true, note:"One from the 3-pack (black, white, pink with mint): pick who gets which color at wrapping. Arrives Fri Dec 18.", img:"otamatone", st:"todo", stTxt:"In cart", link:AMZ("Otamatone bundle black white unicorn"), lt:"Search"},
+  {kid:"emmy", slot:"d4", name:"Zelda ocarina + songbook", p:29.99, note:"Zelda-style 12-hole alto C ocarina with a songbook of Zelda tunes. One for each kid, so all three can play together. Arrives Dec 14–16.", img:"ocarina", st:"todo", stTxt:"In cart", link:AMZ("Deekec Zelda ocarina 12 hole alto C song book"), lt:"Search"},
+  {kid:"emmy", slot:"otama", name:"Otamatone", p:38.33, est:true, note:"One from the 3-pack (black, white, pink with mint): pick who gets which color at wrapping. All three kids open theirs together.", img:"otamatone", st:"warn", stTxt:"Arriving today", link:AMZ("Otamatone bundle black white unicorn"), lt:"Search"},
+  {kid:"maya", slot:"d4", name:"Zelda ocarina + songbook", p:29.99, note:"Zelda-style 12-hole alto C ocarina with a songbook of Zelda tunes. One for each kid, so all three can play together. Arrives Dec 14–16.", img:"ocarina", st:"todo", stTxt:"In cart", link:AMZ("Deekec Zelda ocarina 12 hole alto C song book"), lt:"Search"},
+  {kid:"maya", slot:"otama", name:"Otamatone", p:38.33, est:true, note:"One from the 3-pack (black, white, pink with mint): pick who gets which color at wrapping. All three kids open theirs together.", img:"otamatone", st:"warn", stTxt:"Arriving today", link:AMZ("Otamatone bundle black white unicorn"), lt:"Search"},
+  {kid:"everett", slot:"d4", name:"Zelda ocarina + songbook", p:29.99, note:"Zelda-style 12-hole alto C ocarina with a songbook of Zelda tunes. One for each kid, so all three can play together. Arrives Dec 14–16.", img:"ocarina", st:"todo", stTxt:"In cart", link:AMZ("Deekec Zelda ocarina 12 hole alto C song book"), lt:"Search"},
+  {kid:"everett", slot:"otama", name:"Otamatone", p:38.33, est:true, note:"One from the 3-pack (black, white, pink with mint): pick who gets which color at wrapping. All three kids open theirs together.", img:"otamatone", st:"warn", stTxt:"Arriving today", link:AMZ("Otamatone bundle black white unicorn"), lt:"Search"},
   {kid:"both", slot:"xmas", name:"Lauterbrunnen 1,000-piece puzzle (Trefl)", note:"For Emmy and Maya, as the winter-break family puzzle.", img:"trefl", st:"ok", stTxt:"Arriving Mon", link:AMZ("Trefl Lauterbrunnen 1000 puzzle"), lt:"Search"},
 
   // CHRISTMAS
@@ -314,8 +314,9 @@ const slots = [
   {id:"advent", title:"Advent calendars", date:"Dec 1–24"},
   {id:"d1", title:"Drop 1", date:"Wed Dec 2"},
   {id:"d2", title:"Drop 2: Hanukkah", date:"Sat Dec 5"},
-  {id:"d3", title:"Drop 3: music", date:"Mon Dec 14"},
-  {id:"d4", title:"Drop 4", date:"Sun Dec 20"},
+  {id:"otama", title:"Drop 3: Otamatones", date:"Wed Dec 9, night"},
+  {id:"d3", title:"Drop 4: music", date:"Mon Dec 14"},
+  {id:"d4", title:"Drop 5", date:"Sun Dec 20"},
   {id:"xmas", title:"Christmas morning", date:"Fri Dec 25"},
 ];
 const kids = [
