@@ -101,6 +101,21 @@ header #editnote{color:#f0dfae}
 .kidcard .nums span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 
 /* To-do as a gift tag */
+.tagsec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px 12px;margin-bottom:22px;box-shadow:var(--shadow)}
+.taghead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:10px}
+.taghead h2{font-size:1.45rem;margin:0}
+.taghead h2::before{content:"🏷️ ";font-size:1.05rem}
+#tagsearch{flex:1 1 220px;max-width:340px;font:500 .9rem var(--body);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
+#tagsearch:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#tagcount{font-size:.82rem;color:var(--muted)}
+.tagwrap{max-height:340px;overflow:auto}
+.tagtable{width:100%;border-collapse:collapse;font-size:.9rem;font-feature-settings:"lnum" 1,"tnum" 1}
+.tagtable th{position:sticky;top:0;background:var(--surface);text-align:left;font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+.tagtable td{padding:7px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);vertical-align:top}
+.tagtable td:first-child{font-weight:600;color:#6b4f12;width:3.5em}
+.tagtable tbody tr{cursor:pointer}
+.tagtable tbody tr:hover{background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.tagtable .empty td{color:var(--muted);cursor:default;font-weight:400}
 .todo{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px 14px 22px;margin-bottom:30px;box-shadow:var(--shadow)}
 .todo::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:repeating-linear-gradient(180deg,var(--berry) 0 10px,#fff 10px 14px)}
 .todo h2{font-size:1.45rem;margin-bottom:6px}
@@ -219,6 +234,18 @@ header{padding-top:78px !important}
 
   <section class="summary" id="summary"></section>
 
+  <section class="tagsec" aria-labelledby="tags-h">
+    <div class="taghead">
+      <h2 id="tags-h">Gift tags</h2>
+      <input id="tagsearch" type="search" placeholder="Search by number, gift or kid" aria-label="Search gift tags">
+      <span id="tagcount"></span>
+    </div>
+    <div class="tagwrap"><table class="tagtable">
+      <thead><tr><th scope="col">No.</th><th scope="col">Gift</th><th scope="col">For</th><th scope="col">When</th></tr></thead>
+      <tbody id="tagrows"></tbody>
+    </table></div>
+  </section>
+
   <section class="todo" aria-labelledby="todo-h">
     <h2 id="todo-h">Still to do</h2>
     <ul id="todo"></ul>
@@ -274,7 +301,7 @@ const items = [
   {kid:"emmy", slot:"d4", name:"Fingerless gloves + 2 felt charms", p:62.5, note:"Glove color and charm split still to decide (heart, tree, knife, guitar).", img:"pinkgloves", st:"warn", stTxt:"~Dec 11", link:GOO("Olivia Rodrigo official store fingerless gloves felt bag charm"), lt:"Search"},
   {kid:"maya", slot:"d4", name:"Fingerless gloves + 2 felt charms", p:62.5, note:"The other glove color and two charms.", img:"creamgloves", st:"warn", stTxt:"~Dec 11", link:GOO("Olivia Rodrigo official store fingerless gloves felt bag charm"), lt:"Search"},
   {kid:"everett", slot:"d4", name:"Stranger Things coloring book", note:"Detailed line art, so a good one to color with his sisters.", img:"coloring", extra:"+ Stranger Things Kinder Joy egg", st:"ok", stTxt:"Arriving Mon", link:AMZ("Stranger Things The Official Coloring Book"), lt:"Search"},
-  {kid:"everett", slot:"d4", name:"Charizard Life-Size Puzzle (151 pc)", note:"His winter-break puzzle, the same week as his sisters' Lauterbrunnen one. Charmander all grown up, to go with his Lego set.", img:"charizard", st:"ok", stTxt:"In hand", link:"https://www.google.com/search?q=Charizard+Life-Size+Puzzle+151+pieces", lt:"Search"},
+  {kid:"everett", slot:"d4", tag:1, name:"Charizard Life-Size Puzzle (151 pc)", note:"His winter-break puzzle, the same week as his sisters' Lauterbrunnen one. Charmander all grown up, to go with his Lego set.", img:"charizard", st:"ok", stTxt:"In hand", link:"https://www.google.com/search?q=Charizard+Life-Size+Puzzle+151+pieces", lt:"Search"},
   {kid:"emmy", slot:"d4", name:"Zelda ocarina + songbook", p:29.99, note:"Zelda-style 12-hole alto C ocarina with a songbook of Zelda tunes. One for each kid, so all three can play together. Arrives Dec 14–16.", img:"ocarina", st:"todo", stTxt:"In cart", link:AMZ("Deekec Zelda ocarina 12 hole alto C song book"), lt:"Search"},
   {kid:"emmy", slot:"otama", name:"Otamatone", p:38.33, est:true, note:"One from the 3-pack (black, white, pink with mint): pick who gets which color at wrapping. All three kids open theirs together.", img:"otamatone", st:"warn", stTxt:"Arriving today", link:AMZ("Otamatone bundle black white unicorn"), lt:"Search"},
   {kid:"maya", slot:"d4", name:"Zelda ocarina + songbook", p:29.99, note:"Zelda-style 12-hole alto C ocarina with a songbook of Zelda tunes. One for each kid, so all three can play together. Arrives Dec 14–16.", img:"ocarina", st:"todo", stTxt:"In cart", link:AMZ("Deekec Zelda ocarina 12 hole alto C song book"), lt:"Search"},
@@ -377,6 +404,25 @@ function card(it, mode){
     ${canEdit&&mode!=="removed"&&editingTag===it.id?`<form class="tagedit" data-id="${esc(it.id)}"><label>Tag No. <input type="number" min="1" max="999" inputmode="numeric" value="${tagOf(it)??""}" aria-label="Tag number for ${esc(it.name)}"></label><button type="submit">Save</button>${tagOf(it)!=null?`<button type="button" class="tagclear">Clear</button>`:""}<button type="button" class="tagcancel">Cancel</button></form>`:""}
   </div></article>`;
 }
+function whoOf(it){ return it.kid==="all" ? "All three" : it.kid==="both" ? "Emmy + Maya" : it.kid[0].toUpperCase()+it.kid.slice(1); }
+function whenOf(it){ const sl = slots.find(x=>x.id===it.slot); return sl ? `${sl.title} · ${sl.date}` : it.slot; }
+function renderTags(){
+  const q = (document.getElementById("tagsearch").value||"").trim().toLowerCase();
+  const all = live().filter(i=>tagOf(i)!=null).sort((a,b)=>tagOf(a)-tagOf(b));
+  const rows = !q ? all : all.filter(i=> /^\d+$/.test(q) ? String(tagOf(i))===q : [i.name, whoOf(i), whenOf(i), String(tagOf(i))].join(" ").toLowerCase().includes(q));
+  const untagged = live().length - all.length;
+  document.getElementById("tagcount").textContent = `${all.length} tagged · ${untagged} not yet`;
+  document.getElementById("tagrows").innerHTML = rows.length
+    ? rows.map(i=>`<tr data-id="${esc(i.id)}" tabindex="0"><td>${tagOf(i)}</td><td>${esc(i.name)}</td><td>${whoOf(i)}</td><td>${esc(whenOf(i))}</td></tr>`).join("")
+    : `<tr class="empty"><td colspan="4">${all.length ? "No tag matches that." : "No gifts tagged yet."}</td></tr>`;
+}
+function goToItem(id){
+  const it = items.find(i=>i.id===id); if(!it) return;
+  if(it.kid==="all"||it.kid==="both") setKid("all"); else if(document.body.dataset.kid!=="all" && document.body.dataset.kid!==it.kid) setKid(it.kid);
+  const el = document.getElementById("g-"+id);
+  if(el){ el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); el.scrollIntoView({behavior:"smooth", block:"center"}); }
+}
+
 function render(){
   document.getElementById("summary").innerHTML = kids.map(k=>{
     const mine = live().filter(i=>i.kid===k.id || i.kid==="all" || (i.kid==="both" && k.id!=="everett"));
@@ -387,6 +433,7 @@ function render(){
     return `<div class="kidcard ${k.id}"><h3>${k.name} <small>${k.age}</small></h3><p>${k.blurb}</p>
       <div class="nums"><div><b>${mine.length}</b><span>gifts</span></div><div><b>${transit}</b><span>in transit</span></div><div><b>${tobuy}</b><span>to buy</span></div><div><b>${wrapped}</b><span>wrapped</span></div></div></div>`;
   }).join("");
+  renderTags();
   document.getElementById("todo").innerHTML = todos.map(([a,b])=>`<li>${a} <span>· ${b}</span></li>`).join("");
   document.getElementById("schedule").innerHTML = slots.map(s=>{
     const lanes = kids.filter(k=>!s.only || s.only.includes(k.id)).map(k=>{
@@ -598,6 +645,9 @@ function drawLights(){
 drawLights();
 let lightsT; addEventListener("resize", ()=>{ clearTimeout(lightsT); lightsT = setTimeout(drawLights, 120); });
 render();
+document.getElementById("tagsearch").addEventListener("input", renderTags);
+document.getElementById("tagrows").addEventListener("click", e=>{ const tr = e.target.closest("tr[data-id]"); if(tr) goToItem(tr.dataset.id); });
+document.getElementById("tagrows").addEventListener("keydown", e=>{ const tr = e.target.closest("tr[data-id]"); if(tr && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); goToItem(tr.dataset.id); } });
 document.getElementById("tagfind").addEventListener("submit", e=>{
   e.preventDefault();
   const n = Number(document.getElementById("tagno").value), msg = document.getElementById("tagmsg");
