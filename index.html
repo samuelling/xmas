@@ -358,13 +358,7 @@ const kids = [
   {id:"maya", name:"Maya", age:12, blurb:"Birds, running, art, Olivia Rodrigo"},
   {id:"everett", name:"Everett", age:5, blurb:"Stranger Things, CrunchLabs, Lego, Coyote Peterson"},
 ];
-const todos = [
-  ["UO Kayla jeans (Rinse, 26) are backordered", "ships after Dec 14, so it may arrive close to Christmas"],
-  ["Pair the Sound Burger with Maya's speaker", "Bluetooth or aux, before wrapping"],
-  ["Watch the Olivia Rodrigo order (~Dec 11)", "if it's late, swap the girls' Dec 13 and Dec 20 drops"],
-  ["Decide glove colors and the charm split", "heart, tree, knife, guitar"],
-  ["Optional: Joyce's alphabet lights for Everett", "DIY; or the Stardew crochet book preorder (out Jan 26) for Emmy"],
-];
+const todos = [];
 
 items.forEach(i=>{ i.id = (i.kid+"-"+i.slot+"-"+i.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,150); });
 let removed = new Map();
@@ -436,7 +430,7 @@ function render(){
       <div class="nums"><div><b>${mine.length}</b><span>gifts</span></div><div><b>${transit}</b><span>in transit</span></div><div><b>${tobuy}</b><span>to buy</span></div><div><b>${wrapped}</b><span>wrapped</span></div></div></div>`;
   }).join("");
   renderTags();
-  document.getElementById("todo").innerHTML = todos.map(([a,b])=>`<li>${a} <span>· ${b}</span></li>`).join("");
+  document.getElementById("todo").innerHTML = todos.length ? todos.map(([a,b])=>`<li>${a} <span>· ${b}</span></li>`).join("") : `<li>All done! <span>· nothing left on the list</span></li>`;
   document.getElementById("schedule").innerHTML = slots.map(s=>{
     const lanes = kids.filter(k=>!s.only || s.only.includes(k.id)).map(k=>{
       const list = live().filter(i=>i.slot===s.id && i.kid===k.id);
