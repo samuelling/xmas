@@ -290,17 +290,17 @@ const items = [
 
   // DEC 13
   {kid:"emmy", slot:"xmas", tag:24, name:"Custom book embosser", note:"Personalized \"From the library of\" seal for the title pages of her books. Made to order, so check that it ships in time.", ph:"📚", st:"ok", stTxt:"Ordered", nolink:true},
-  {kid:"emmy", slot:"d3", name:"Her Olivia Rodrigo 45", note:"Plays on Maya's Sound Burger.", ph:"♫", st:"warn", stTxt:"Ordered", link:GOO("Olivia Rodrigo official store vinyl 7 inch"), lt:"Search"},
+  {kid:"emmy", slot:"xmas", name:"Her Olivia Rodrigo 45", note:"Plays on Maya's Sound Burger. Hasn't arrived, so it's out of the Dec 15 drop.", ph:"♫", st:"warn", stTxt:"Late; store emailed", link:GOO("Olivia Rodrigo official store vinyl 7 inch"), lt:"Search"},
   {kid:"maya", slot:"d3", tag:4, name:"Audio-Technica Sound Burger", p:199, est:true, note:"No built-in speaker. Pair it with her Bluetooth speaker before wrapping.", ph:"🍔", st:"ok", stTxt:"Ordered", link:"https://listenup.com/products/audio-technica-at-sb727-sound-burger-compact-turntable", lt:"Product page"},
-  {kid:"maya", slot:"d3", tag:12, name:"“take me home (4 christmas)” 45", p:15, img:"or45", st:"warn", stTxt:"~Dec 11", link:GOO("Olivia Rodrigo take me home 4 christmas vinyl"), lt:"Search"},
+  {kid:"maya", slot:"xmas", tag:12, name:"“take me home (4 christmas)” 45", p:15, img:"or45", note:"Swapped out of the Dec 15 drop for SOUR; hasn't arrived.", st:"warn", stTxt:"Late; store emailed", link:GOO("Olivia Rodrigo take me home 4 christmas vinyl"), lt:"Search"},
   {kid:"everett", slot:"ev12", name:"Pokémon card", note:"A just-for-him drop while his sisters are away this weekend.", ph:"🃏", st:"ok", stTxt:"In hand", nolink:true},
   {kid:"everett", slot:"d3", name:"The Legend of Zelda Official Sticker Book", note:"Over 800 stickers. Ages 5–9, no reading needed.", img:"zeldastickers", st:"ok", stTxt:"Ordered", link:AMZ("Legend of Zelda Official Sticker Book Nintendo Over 800 Stickers"), lt:"Search"},
   {kid:"everett", slot:"d3", name:"Hallmark Keepsake Zelda ornament (Link)", note:"Goes straight on the tree, so it's up for Christmas.", ph:"🗡️", st:"ok", stTxt:"Ordered", link:"https://www.amazon.com/dp/B0G3T4G5JJ", lt:"Amazon"},
   {kid:"everett", slot:"d3", name:"Coyote Peterson's Wildlife Adventure", img:"coyote", extra:"+ Stranger Things Kinder Joy egg", st:"warn", stTxt:"Nov 23–27", link:"https://www.bravewilderness.com/shop", lt:"Brave Wilderness shop"},
 
   // DEC 20
-  {kid:"emmy", slot:"d4", name:"Fingerless gloves + 2 felt charms", p:62.5, note:"Glove color and charm split still to decide (heart, tree, knife, guitar).", img:"pinkgloves", st:"warn", stTxt:"~Dec 11", link:GOO("Olivia Rodrigo official store fingerless gloves felt bag charm"), lt:"Search"},
-  {kid:"maya", slot:"d4", name:"Fingerless gloves + 2 felt charms", p:62.5, note:"The other glove color and two charms.", img:"creamgloves", st:"warn", stTxt:"~Dec 11", link:GOO("Olivia Rodrigo official store fingerless gloves felt bag charm"), lt:"Search"},
+  {kid:"emmy", slot:"d4", name:"Fingerless gloves + 2 felt charms", p:62.5, note:"Glove color and charm split still to decide (heart, tree, knife, guitar).", img:"pinkgloves", st:"warn", stTxt:"Late; store emailed", link:GOO("Olivia Rodrigo official store fingerless gloves felt bag charm"), lt:"Search"},
+  {kid:"maya", slot:"d4", name:"Fingerless gloves + 2 felt charms", p:62.5, note:"The other glove color and two charms.", img:"creamgloves", st:"warn", stTxt:"Late; store emailed", link:GOO("Olivia Rodrigo official store fingerless gloves felt bag charm"), lt:"Search"},
   {kid:"everett", slot:"d4", name:"Stranger Things coloring book", note:"Detailed line art, so a good one to color with his sisters.", img:"coloring", extra:"+ Stranger Things Kinder Joy egg", st:"ok", stTxt:"Arriving Mon", link:AMZ("Stranger Things The Official Coloring Book"), lt:"Search"},
   {kid:"everett", slot:"d4", tag:1, name:"Charizard Life-Size Puzzle (151 pc)", note:"His winter-break puzzle, the same week as his sisters' Lauterbrunnen one. Charmander all grown up, to go with his Lego set.", img:"charizard", st:"ok", stTxt:"In hand", link:"https://www.google.com/search?q=Charizard+Life-Size+Puzzle+151+pieces", lt:"Search"},
   {kid:"emmy", slot:"d4", name:"Zelda ocarina + songbook", p:29.99, note:"Zelda-style 12-hole alto C ocarina with a songbook of Zelda tunes. One for each kid, so all three can play together. Arrives Dec 14–16.", img:"ocarina", st:"todo", stTxt:"In cart", link:AMZ("Deekec Zelda ocarina 12 hole alto C song book"), lt:"Search"},
@@ -328,9 +328,9 @@ const items = [
   {kid:"maya", slot:"xmas", name:"Canon Ivy 2 mini photo printer", note:"Pure White, with 20 sheets of peel-and-stick circle stickers. Prints from her phone, so bird photos can go straight into her Sibley life list.", img:"ivy2", st:"ok", stTxt:"In hand", link:"https://www.google.com/search?q=Canon+Ivy+2+mini+photo+printer", lt:"Search"},
   {kid:"maya", slot:"xmas", name:"Stardew Valley Junimo woven throw", note:"60\" × 50\" cotton blanket with pixel Junimos, from KRS Design Company. No returns.", img:"junimoblanket", st:"ok", stTxt:"Shipped", link:"https://www.google.com/search?q=KRS+Design+Company+Stardew+Valley+Junimo+blanket", lt:"Search"},
   {kid:"maya", slot:"xmas", name:"Groaning Blobfish", note:"Squeezable blobfish that groans.", img:"blobfish", st:"ok", stTxt:"Ordered", link:"https://www.amazon.com/s?k=groaning+blobfish", lt:"Search"},
-  {kid:"maya", slot:"xmas", tag:10, name:"Olivia Rodrigo SOUR vinyl", ph:"💿", st:"ok", stTxt:"Ordered", link:GOO("Olivia Rodrigo SOUR vinyl"), lt:"Search"},
+  {kid:"maya", slot:"d3", tag:10, name:"Olivia Rodrigo SOUR vinyl", ph:"💿", st:"ok", stTxt:"Ordered", link:GOO("Olivia Rodrigo SOUR vinyl"), lt:"Search"},
   {kid:"all", slot:"advent", name:"Taiwanese candy", note:"Small enough for the advent boxes. Tuck pieces in on random days for all three kids.", ph:"🍬", st:"ok", stTxt:"Bought", nolink:true},
-  {kid:"all", slot:"xmas", tag:17, name:"Fondue night kit", note:"Red cast-iron fondue pot with burner and forks, 6 boxes of Swiss Knight cheese fondue, and Swissmar fire gel (2 sets of 3). Grown-ups handle the burner.", img:"fondue", st:"ok", stTxt:"Arriving Wed", link:"https://www.amazon.com/s?k=Swiss+Knight+cheese+fondue", lt:"Search"},
+  {kid:"all", slot:"d4", tag:17, name:"Fondue night kit", note:"Red cast-iron fondue pot with burner and forks, 6 boxes of Swiss Knight cheese fondue, and Swissmar fire gel (2 sets of 3). Grown-ups handle the burner.", img:"fondue", st:"ok", stTxt:"Arriving Wed", link:"https://www.amazon.com/s?k=Swiss+Knight+cheese+fondue", lt:"Search"},
   {kid:"everett", slot:"xmas", tag:9, name:"CrunchLabs Build Box", p:100, est:true, hi:300, note:"Quarterly plan, about $100 a quarter: $100–300 depending on when you stop it. Totals count the low end. Wrap a printed membership card or the first box, and build each one together.", ph:"⚙", st:"ok", stTxt:"Subscribed", link:"https://www.crunchlabs.com", lt:"CrunchLabs"},
   {kid:"everett", slot:"xmas", tag:2, name:"Lego Pokémon Pikachu", img:"pikachu", st:"ok", stTxt:"Arriving Mon", link:AMZ("LEGO Pokemon Pikachu"), lt:"Search"},
   {kid:"everett", slot:"xmas", tag:6, name:"Lego Pokémon Charmander", img:"charmander", st:"ok", stTxt:"Arriving Mon", link:AMZ("LEGO Pokemon Charmander"), lt:"Search"},
@@ -349,7 +349,7 @@ const slots = [
   {id:"d2", title:"Drop 2: Hanukkah", date:"Sat Dec 5"},
   {id:"otama", title:"Drop 3: Otamatones", date:"Wed Dec 9, night"},
   {id:"ev12", title:"Everett's Saturday drop", date:"Sat Dec 12", only:["everett"]},
-  {id:"d3", title:"Drop 4: music", date:"Mon Dec 14"},
+  {id:"d3", title:"Drop 4: music", date:"Tue Dec 15"},
   {id:"d4", title:"Drop 5", date:"Sun Dec 20"},
   {id:"xmas", title:"Christmas morning", date:"Fri Dec 25"},
 ];
